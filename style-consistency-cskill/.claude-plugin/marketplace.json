@@ -1,0 +1,23 @@
+{
+    "name": "style-consistency-cskill",
+    "owner": {
+        "name": "Agent Creator",
+        "email": "noreply@example.com"
+    },
+    "metadata": {
+        "description": "确保样式统一，分析设计令牌，生成美观的现代 HTML/CSS 组件。",
+        "version": "1.1.0",
+        "created": "2026-01-22"
+    },
+    "plugins": [
+        {
+            "name": "style-consistency-plugin",
+            "description": "确保样式统一，分析设计令牌，生成美观的现代 HTML/CSS 组件。",
+            "source": "./",
+            "strict": false,
+            "skills": [
+                "./"
+            ]
+        }
+    ]
+}

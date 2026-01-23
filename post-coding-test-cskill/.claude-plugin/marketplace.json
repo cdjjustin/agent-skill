@@ -1,0 +1,21 @@
+{
+  "name": "post-coding-test-cskill",
+  "owner": {
+    "name": "Agent Creator",
+    "email": "noreply@example.com"
+  },
+  "metadata": {
+    "description": "工作流技能：在代码编写完成后，自动触发单元测试生成与执行。",
+    "version": "1.0.0",
+    "created": "2026-01-23"
+  },
+  "plugins": [
+    {
+      "name": "post-coding-test-plugin",
+      "description": "工作流技能：在代码编写完成后，自动触发单元测试生成与执行。",
+      "source": "./",
+      "strict": false,
+      "skills": ["./"]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+    "name": "unit-test-cskill",
+    "owner": {
+        "name": "Agent Creator",
+        "email": "noreply@example.com"
+    },
+    "metadata": {
+        "description": "自动化单元测试代理，能够为 Python 代码生成测试用例、运行测试并生成覆盖率报告。",
+        "version": "1.0.0",
+        "created": "2026-01-22"
+    },
+    "plugins": [
+        {
+            "name": "unit-test-plugin",
+            "description": "自动化单元测试代理，能够为 Python 代码生成测试用例、运行测试并生成覆盖率报告。",
+            "source": "./",
+            "strict": false,
+            "skills": [
+                "./"
+            ]
+        }
+    ]
+}

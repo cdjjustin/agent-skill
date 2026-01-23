@@ -1,0 +1,23 @@
+{
+    "name": "code-integrity-cskill",
+    "owner": {
+        "name": "Agent Creator",
+        "email": "noreply@example.com"
+    },
+    "metadata": {
+        "description": "自动化代码完整性检查，确保变量已定义，并在修改时验证参数和方法的同步更新。",
+        "version": "1.0.0",
+        "created": "2026-01-23"
+    },
+    "plugins": [
+        {
+            "name": "code-integrity-plugin",
+            "description": "自动化代码完整性检查，确保变量已定义，并在修改时验证参数和方法的同步更新。",
+            "source": "./",
+            "strict": false,
+            "skills": [
+                "./"
+            ]
+        }
+    ]
+}

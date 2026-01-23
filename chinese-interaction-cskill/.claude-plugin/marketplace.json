@@ -1,0 +1,23 @@
+{
+    "name": "chinese-interaction-cskill",
+    "owner": {
+        "name": "Agent Creator",
+        "email": "noreply@example.com"
+    },
+    "metadata": {
+        "description": "强制 AI 在回复、推理、计划和任务列表的编写中完全使用简体中文。",
+        "version": "1.0.0",
+        "created": "2026-01-22"
+    },
+    "plugins": [
+        {
+            "name": "chinese-interaction-plugin",
+            "description": "强制 AI 在回复、推理、计划和任务列表的编写中完全使用简体中文。",
+            "source": "./",
+            "strict": false,
+            "skills": [
+                "./"
+            ]
+        }
+    ]
+}

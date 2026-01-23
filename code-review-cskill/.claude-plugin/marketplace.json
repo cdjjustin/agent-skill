@@ -1,0 +1,23 @@
+{
+  "name": "code-review-cskill",
+  "owner": {
+    "name": "Agent Creator",
+    "email": "noreply@example.com"
+  },
+  "metadata": {
+    "description": "自动化代码审查代理，能够分析 PR、识别错误、检查样式合规性并生成全面的审查报告。",
+    "version": "1.0.0",
+    "created": "2026-01-22"
+  },
+  "plugins": [
+    {
+      "name": "code-review-plugin",
+      "description": "自动化代码审查代理，能够分析 PR、识别错误、检查样式合规性并生成全面的审查报告。",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    }
+  ]
+}
