@@ -1,0 +1,43 @@
+---
+name: fgui-art-integration
+description: Assemble or reskin FairyGUI pages and components from PSD or exported resource packages, with existing-resource reuse, responsive layouts, and editor/runtime verification. Use for FairyGUI art integration, not pure gameplay or UI business logic.
+---
+
+# FairyGUI art integration
+
+## 1. Discover the project and inputs
+
+- Locate the actual `.fairy` project, resource packages, package manifests, existing views, component conventions, asset import/dedup tools, generated bindings, and publishing workflow. Read relevant project instructions first. Do not assume an absolute path, package name, coding language, naming convention, resolution, or particular plugin.
+- Work in the intended production FairyGUI project and target package. Inspect workspace changes and protect unsaved editor work and unrelated files before editing. Use a temporary project only when necessary for isolation or validation; never replace the production project with a preview.
+- Identify the requested screen, design states, and runtime data from the actual PSD or provided design and requirements. Multiple PSDs for the same screen may represent controller states rather than separate pages. Clarify ambiguous design intent or public component impact before writing.
+- Preserve original design files and imported source artifacts. New pages start from the design, not a copy of a vaguely similar existing page. Reskins preserve existing entrypoints, resource/component IDs, public child names, controller and binding contracts unless explicitly authorized to change them. Check actual runtime references; never manually edit generated bindings or metadata when the project has a generator.
+- Follow the project's names and component boundaries; distinguish full-screen views, modal shells, and reusable content components by their roles rather than canvas size.
+
+## 2. Import, deduplicate, and reuse
+
+1. If given a PSD, use the project's supported PSD-to-FairyGUI conversion tool (e.g. psd2ui/psd2fgui) when available; if given an exported package, start at import. Verify tool output rather than assuming its layer or text conversion is correct.
+2. Import through the target project's supported workflow. If it has an import-dedup plugin, run it against only the imported package and inspect replacements and deletions.
+3. A missed exact match does not establish that no official asset exists. Manually inspect the target and shared packages and similar screens for reusable complete components first, then reusable images and other assets. Exact duplicates can be checked by dimensions and hash; visually equivalent official art must be checked by shape, role, margins, and actual usage. A matching name alone is not proof.
+4. Reference the existing package/resource ID or supported `ui://` URL rather than copying assets. Check cross-package dependency eligibility and visible outline/transparent padding after replacing an asset. Keep unresolved complex artwork until equivalence is confirmed.
+
+## 3. Construct the UI
+
+- Prefer existing components whose appearance **and behavior** match: reusable item tiles, tabs, currencies, buttons, sliders, and modal content. Use public instance properties, icons, titles, and runtime APIs; do not split a suitable component into static images and text or add an empty wrapper. If no compatible component exists, create the smallest suitable component using real existing art; do not change approved appearance just to reuse a different control.
+- Separate a modal shell, centered panel content, and window-level elements if that matches existing architecture. When nesting/un-nesting, convert coordinates between parent spaces and verify global bounds and hit areas. Preserve relations and controller ownership; use the real parent target, not guessed coordinates.
+- Runtime data may use placeholders during editor preview. Preserve public control contracts. Do not alter shared components merely to make a placeholder show a particular item, currency, image, or number. Only implement runtime logic when requested.
+- Repeated homogeneous elements (including tabs and currency displays) use a GList with an appropriate `defaultItem`. Configure interaction, selection controller, item order, and equal spacing when intended. Do not preserve accidental uneven PSD spacing.
+- When an existing item component differs only in uniform size, use proportional scale on the list instance if the existing project supports it. Convert raw width, height and gaps from target visual dimensions divided by scale; account for pivot, relations, and alignment. Verify visible bounds, hit areas, dynamic renderer type, and recycling. Do not apply a universal scale value or resize a shared definition solely for a local page.
+- Use controller and Gear only when an actual state changes the presentation. For a GLoader swapping images, choose one baseline position and size, disable automatic sizing if appropriate, and change URL using GearIcon rather than per-state geometry. Prefer proportional fit/cover (`scaleNoBorder` when coverage without borders is the design) over free scaling; confirm cropping and silhouette on each state. Remove obsolete gears and item controller bindings when removing a controller.
+- Use nine-slice images for stretchable backgrounds; use Graph for solid fills and simple shapes unless real design assets are needed. Preserve approved color, edges, and layout. For flexible sliders, keep grips and end-button sizes while stretching the track, not the entire control.
+- Check UI geometry, art, hierarchy, text, alignment, hitboxes, and relations, not just resource replacement. Correct PSD text baseline drift using the actual font/rendering. By default use visible overflow on ordinary components and lists that do not overflow; only hide when intentional local clipping is needed, and choose scrolling direction based on actual content layout. Do not use page-wide clipping to mask bad geometry.
+- Configure anchors/relations for the project's safe-area and screen-size requirements. For a vertical list whose top remains fixed and bottom follows the available content area, use top-to-top and bottom extension (e.g. `top-top,bottomext-bottom`) to the content region reserving any fixed bottom bar. Do not move the whole list, stretch cards, cover bottom controls, or apply this to fixed-height lists.
+- Before cleanup, inspect display lists, controller/Gear references, relations, defaultItem, transitions, runtime names, generated types and all cross-package references. Transparent anchors are not unused by definition. Delete only assets/children proven unreferenced and within scope. Do not leave formal packages referencing disposable imports.
+
+## 4. Acceptance and delivery
+
+1. Static: verify package manifests, resource IDs, dependency links, XML, controllers, relations, expected entrypoints/bindings, and scoped diff.
+2. Open the actual edited FairyGUI component. Compare the entire view with the source, then zoom in on changed details. Check exact text and punctuation, units, actual baseline, font and effects, icon padding, visual alignment, last character, normal and longest permitted values, clipping and hit areas. Compare visible outlines, not merely XML dimensions.
+3. Validate interactions and layout: exercise real clicks/drags and state round trips, including first/last list items. For taller aspect ratios, test design size → taller size → design size; check pinned top, bottom clearance, stable item dimensions/spacing, and reachable final item. For reusable definition changes, check its original and new sizes and at least one existing consumer.
+4. If runtime integration/validation is requested, publish/sync through the project's actual pipeline, open the normal runtime entrypoint, run the real interaction with representative data and inspect errors. Check generated types, runtime references, placeholder replacement and recycling. Do not manually preload dependencies to mask missing ones. Do not label editor-only tests as runtime passes.
+5. If a screenshot is obscured or incomplete, capture again. Clearly distinguish static checks, complete editor visual/interaction checks and executed runtime tests. Do not invent evidence or claim successful publication/commit.
+6. Close only test windows you created; verify absolute scope before cleaning disposable projects/imports. Preserve source files, the user's open editor, and necessary backups. Commit/publish only with authorization; use explicit UTF-8 for non-ASCII commit messages and read-back when supported. Summarize production entrypoint, key reuse, actual checks and remaining limitations.
